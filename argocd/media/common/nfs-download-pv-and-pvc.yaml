@@ -8,8 +8,8 @@ spec:
   accessModes:
     - ReadWriteMany
   nfs:
-    path: /volume1/Downloads
-    server: 192.168.88.6
+    path: /mnt/tank/downloads
+    server: 192.168.88.7
   persistentVolumeReclaimPolicy: Retain
   mountOptions:
     - hard

@@ -23,15 +23,9 @@ spec:
               memory: "512Mi"
           env:
           - name: PUID
-            valueFrom:
-              secretKeyRef:
-                name: nfs-auth
-                key: UID
+            value: 1000
           - name: PGID
-            valueFrom:
-              secretKeyRef:
-                name: nfs-auth
-                key: GID
+            value: 1000
           volumeMounts:
             - name: data
               mountPath: /config
@@ -81,6 +75,3 @@ spec:
         - name: tun
           hostPath:
             path: /dev/net/tun
-        - name: nfs-auth
-          secret:
-            secretName: nfs-auth

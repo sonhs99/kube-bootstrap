@@ -18,15 +18,9 @@ spec:
         image: lscr.io/linuxserver/sonarr
         env:
         - name: PUID
-          valueFrom:
-            secretKeyRef:
-              name: nfs-auth
-              key: UID
+          value: 1000
         - name: PGID
-          valueFrom:
-            secretKeyRef:
-              name: nfs-auth
-              key: GID
+          value: 1000
         - name: SONARR__AUTH__APIKEY
           valueFrom:
             secretKeyRef:
@@ -74,9 +68,6 @@ spec:
       - name: downloads
         persistentVolumeClaim:
           claimName: nfs-downloads
-      - name: nfs-auth
-        secret:
-          secretName: nfs-auth
       - name: arr-token-secret
         secret:
           secretName: arr-token-secret
