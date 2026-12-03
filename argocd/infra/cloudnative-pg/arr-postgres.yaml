@@ -17,11 +17,11 @@ spec:
       localeCollate: C
 
   storage:
-    storageClass: longhorn-pg
+    storageClass: longhorn-single
     size: 10Gi
 
   walStorage:
-    storageClass: longhorn-pg
+    storageClass: longhorn-single
     size: 5Gi
 
   postgresql:
