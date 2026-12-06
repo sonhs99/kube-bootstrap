@@ -42,10 +42,6 @@ spec:
             runAsGroup: 1000
             runAsNonRoot: true
           env:
-            - name: PUID
-              value: "1000"
-            - name: PGID
-              value: "1000"
             - name: SLSKD_REMOTE_CONFIGURATION
               value: "true"
             - name: SLSKD_SHARED_DIR
