@@ -37,6 +37,10 @@ spec:
       containers:
         - name: slskd
           image: slskd/slskd:latest
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
           env:
             - name: PUID
               value: "1000"
