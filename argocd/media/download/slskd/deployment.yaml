@@ -37,10 +37,6 @@ spec:
       containers:
         - name: slskd
           image: slskd/slskd:latest
-          securityContext:
-            runAsUser: 1000
-            runAsGroup: 1000
-            runAsNonRoot: true
           env:
             - name: SLSKD_REMOTE_CONFIGURATION
               value: "true"
