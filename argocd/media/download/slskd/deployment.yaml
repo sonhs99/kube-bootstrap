@@ -39,9 +39,9 @@ spec:
           image: slskd/slskd:latest
           env:
             - name: PUID
-              value: 1000
+              value: "1000"
             - name: PGID
-              value: 1000
+              value: "1000"
             - name: SLSKD_REMOTE_CONFIGURATION
               value: "true"
             - name: SLSKD_SHARED_DIR

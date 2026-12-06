@@ -18,9 +18,9 @@ spec:
         image: droppedneedle/droppedneedle
         env:
         - name: PUID
-          value: 1000
+          value: "1000"
         - name: PGID
-          value: 1000
+          value: "1000"
         - name: SLSKD_DOWNLOADS_PATH
           value: /downloads/soulseek
         volumeMounts:

@@ -23,9 +23,9 @@ spec:
               memory: "512Mi"
           env:
           - name: PUID
-            value: 1000
+            value: "1000"
           - name: PGID
-            value: 1000
+            value: "1000"
           volumeMounts:
             - name: data
               mountPath: /config

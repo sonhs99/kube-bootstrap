@@ -18,9 +18,9 @@ spec:
         image: lscr.io/linuxserver/sonarr
         env:
         - name: PUID
-          value: 1000
+          value: "1000"
         - name: PGID
-          value: 1000
+          value: "1000"
         - name: SONARR__AUTH__APIKEY
           valueFrom:
             secretKeyRef:
