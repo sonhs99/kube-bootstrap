@@ -70,7 +70,7 @@ gitea:
 
     server:
       DOMAIN: gitea.internal.example.com
-      ROOT_URL: https://gitea.internal.example.com/
+      ROOT_URL: https://gitea.internal.lazydogs.work/
       PROTOCOL: http
       HTTP_PORT: 3000
 
