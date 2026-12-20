@@ -82,7 +82,7 @@ gitea:
 
     database:
       DB_TYPE: postgres
-      HOST: git-postgres-rw.gitea.svc.cluster.local:5432
+      HOST: git-postgres-rw.git.svc.cluster.local:5432
       NAME: gitea
       SSL_MODE: require
 
