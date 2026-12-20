@@ -91,9 +91,15 @@ gitea:
       DEFAULT_BRANCH: main
 
     service:
-      DISABLE_REGISTRATION: true
-      REQUIRE_SIGNIN_VIEW: true
-      ENABLE_NOTIFY_MAIL: false
+      DISABLE_REGISTRATION: false
+      ALLOW_ONLY_EXTERNAL_REGISTRATION: true
+
+    oauth2_client:
+      ENABLE_AUTO_REGISTRATION: true
+      REGISTER_EMAIL_CONFIRM: false
+      USERNAME: preferred_username
+      UPDATE_AVATAR: true
+      ACCOUNT_LINKING: login
 
     security:
       INSTALL_LOCK: true
