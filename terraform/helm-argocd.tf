@@ -29,6 +29,7 @@ resource "helm_release" "argocd" {
         params = {
           "server.insecure" = true
         }
+
         cm = {
           "resource.exclusions" = yamlencode([
             {
@@ -85,6 +86,10 @@ resource "helm_release" "argocd" {
             }
           ])
         }
+      }
+
+      dex = {
+        enabled = false
       }
 
       server = {

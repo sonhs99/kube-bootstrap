@@ -86,6 +86,12 @@ data "talos_machine_configuration" "controlplane" {
       hostname   = each.key
       auto       = "off"
     }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "ResolverConfig"
+
+      nameservers = var.dns_servers
+    }),
   ]
 }
 
@@ -146,6 +152,12 @@ data "talos_machine_configuration" "worker" {
       kind       = "HostnameConfig"
       hostname   = each.key
       auto       = "off"
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "ResolverConfig"
+
+      nameservers = var.dns_servers
     }),
   ]
 }

@@ -1,0 +1,116 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://argoproj.github.io/argo-helm
+      chart: argo-cd
+      targetRevision: 10.10.2
+      helm:
+        values: |
+          global:
+            domain: "argocd.internal.lazydog.work"
+
+          dex:
+              enabled: false
+
+          configs:
+            params:
+              server.insecure: true
+            cm:
+              resource.exclusions: |
+                - apiGroups = [""]
+                  kinds     = ["Event"]
+                - apiGroups = ["apps"]
+                  kinds     = ["ControllerRevision"]
+                - apiGroups = ["coordination.k8s.io"]
+                  kinds     = ["Lease"]
+                - apiGroups = [
+                    "authentication.k8s.io",
+                    "authorization.k8s.io"
+                  ]
+                  kinds = [
+                    "SelfSubjectReview",
+                    "TokenReview",
+                    "LocalSubjectAccessReview",
+                    "SelfSubjectAccessReview",
+                    "SelfSubjectRulesReview",
+                    "SubjectAccessReview"
+                  ]
+                - apiGroups = ["certificates.k8s.io"]
+                  kinds     = ["CertificateSigningRequest"]
+                - apiGroups = ["cert-manager.io"]
+                  kinds     = ["CertificateRequest"]
+                - apiGroups = ["cilium.io"]
+                  kinds = [
+                    "CiliumIdentity",
+                    "CiliumEndpoint",
+                    "CiliumEndpointSlice"
+                  ]
+                - apiGroups = [
+                    "kyverno.io",
+                    "reports.kyverno.io",
+                    "wgpolicyk8s.io"
+                  ]
+                  kinds = [
+                    "PolicyReport",
+                    "ClusterPolicyReport",
+                    "EphemeralReport",
+                    "ClusterEphemeralReport",
+                    "AdmissionReport",
+                    "ClusterAdmissionReport",
+                    "BackgroundScanReport",
+                    "ClusterBackgroundScanReport",
+                    "UpdateRequest"
+                  ]
+              apiGroups = ["coordination.k8s.io"]
+              kinds     = ["Lease"]
+              oidc.config: |
+                name: authentik
+                issuer: https://auth.internal.lazydogs.work/application/o/argocd/
+                clientID: Wl7cFbb8UMIE0ykTeQPppSejTe8SGw2M9ysri8o8
+                clientSecret: $argocd-oidc-secret:clientSecret
+
+                requestedScopes:
+                  - openid
+                  - profile
+                  - email
+
+                requestedIDTokenClaims:
+                  groups:
+                    essential: true
+            rbac:
+              policy.default: role:authenticated
+              policy.matchMode: glob
+              scopes: '[groups]'
+
+              policy.csv: |
+                g, role-admin, role:admin
+                g, role-member, role:readonly
+
+          server:
+            service:
+              type: NodePort
+
+          controller:
+            replicas: 1
+
+          repoServer:
+            replicas: 1
+
+          applicationSet:
+            replicas: 1
+            
+    - repoURL: https://github.com/sonhs99/kube-bootstrap.git
+      targetRevision: main
+      ref: repo
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=false
+      - ServerSideApply=true

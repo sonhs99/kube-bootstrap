@@ -1,0 +1,24 @@
+version: 1
+metadata:
+  name: homelab-groups
+entries:
+  - model: authentik_core.group
+    state: present
+    identifiers:
+      name: role-admin
+    attrs:
+      is_superuser: false
+
+  - model: authentik_core.group
+    state: present
+    identifiers:
+      name: role-member
+    attrs:
+      is_superuser: false
+
+  - model: authentik_core.group
+    state: present
+    identifiers:
+      name: role-guest
+    attrs:
+      is_superuser: false

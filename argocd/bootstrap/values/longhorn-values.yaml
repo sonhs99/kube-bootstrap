@@ -11,7 +11,7 @@ persistence:
   defaultFsType: ext4
   defaultMkfsParams: ""
   defaultClassReplicaCount: 2
-  defaultDataLocality: disabled
+  defaultDataLocality: best-effort
   reclaimPolicy: Retain
   volumeBindingMode: Immediate
   migratable: false
@@ -29,6 +29,9 @@ persistence:
   unmapMarkSnapChainRemoved: ignored
   dataEngine: v1
   backupTargetName: default
+
+defaultSettings:
+  defaultDataPath: /var/mnt/longhorn/
 
 preUpgradeChecker:
   jobEnabled: false

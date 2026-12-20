@@ -26,7 +26,7 @@ resource "helm_release" "sealed_secrets" {
   namespace        = "sealed-secrets"
   repository       = "https://bitnami.github.io/sealed-secrets"
   chart            = "sealed-secrets"
-  version          = "2.18.5"
+  version          = "2.22.0"
   create_namespace = false
 
   values = [yamlencode({

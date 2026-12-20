@@ -28,6 +28,15 @@ global:
           key: token
   envFrom: []
 
+blueprints:
+  configMaps:
+    - authentik-blueprints
+
+worker:
+  envFrom:
+    - secretRef:
+        name: authentik-oauth-secrets
+
 authentik:
     error_reporting:
         enabled: true

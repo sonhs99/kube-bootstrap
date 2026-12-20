@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: auth
+resources:
+  - database-role.yaml
+  - database-secret.yaml
+  - database.yaml
+  - ingress.yaml
+  - auth-secret.yaml
+  - oauth-secret.yaml
+configMapGenerator:
+  - name: authentik-blueprints
+    files:
+      - blueprints/groups.yaml
+      - blueprints/gitea.yaml
+      - blueprints/grafana.yaml
+      - blueprints/argocd.yaml
+generatorOptions:
+  disableNameSuffixHash: true
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
