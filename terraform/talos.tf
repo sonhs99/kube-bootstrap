@@ -90,7 +90,12 @@ data "talos_machine_configuration" "controlplane" {
       apiVersion = "v1alpha1"
       kind       = "ResolverConfig"
 
-      nameservers = var.dns_servers
+      nameservers =  flatten([
+        for nameserver in var.dns_servers : 
+        {
+          address = nameserver
+        }
+      ])
     }),
   ]
 }
@@ -157,7 +162,12 @@ data "talos_machine_configuration" "worker" {
       apiVersion = "v1alpha1"
       kind       = "ResolverConfig"
 
-      nameservers = var.dns_servers
+      nameservers =  flatten([
+        for nameserver in var.dns_servers : 
+        {
+          address = nameserver
+        }
+      ])
     }),
   ]
 }
