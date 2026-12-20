@@ -4,6 +4,9 @@
 #     nodePort: null
 
 grafana:
+  grafana.ini:
+    server:
+      root_url: https://grafana.internal.lazydogs.work
   defaultDashboardsTimezone: Asia/Seoul
   adminPassword: prom-operator
   service:
