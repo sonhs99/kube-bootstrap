@@ -1,0 +1,18 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: git-postgres-gitea
+  namespace: git
+spec:
+  cluster:
+    name: git-postgres
+  name: gitea
+  login: true
+  superuser: false
+  createdb: false
+  createrole: false
+  replication: false
+  connectionLimit: 30
+  databaseRoleReclaimPolicy: retain
+  passwordSecret:
+    name: gitea-postgres
