@@ -6,12 +6,15 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://dl.gitea.io/charts/
-    chart: gitea
-    targetRevision: 13.0.0-rc7
-    helm:
-      valueFiles:
-        - $repo/argocd/infra/git/values.yaml
+    - repoURL: https://dl.gitea.io/charts/
+      chart: gitea
+      targetRevision: 13.0.0-rc7
+      helm:
+        valueFiles:
+          - $repo/argocd/infra/git/values.yaml
+    - repoURL: https://github.com/sonhs99/kube-bootstrap.git
+      targetRevision: main
+      ref: repo
   destination:
     server: https://kubernetes.default.svc
     namespace: git
