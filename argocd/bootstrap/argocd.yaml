@@ -12,7 +12,7 @@ spec:
       helm:
         values: |
           global:
-            domain: "argocd.internal.lazydog.work"
+            domain: "argocd.internal.lazydogs.work"
 
           dex:
               enabled: false
