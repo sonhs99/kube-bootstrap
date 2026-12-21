@@ -63,6 +63,17 @@ gitea:
         secretKeyRef:
           name: gitea-postgres
           key: password
+          
+  oauth:
+    - name: authentik
+      provider: openidConnect
+      existingSecret: gitea-authentik-secret
+      autoDiscoverUrl: https://auth.internal.lazydogs.work/application/o/gitea/.well-known/openid-configuration
+      scopes: "email profile"
+
+      groupClaimName: groups
+      adminGroup: role-admin
+      restrictedGroup: gitea-restricted
 
   config:
     APP_NAME: HomeLab Git
