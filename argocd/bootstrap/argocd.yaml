@@ -22,17 +22,17 @@ spec:
               server.insecure: true
             cm:
               resource.exclusions: |
-                - apiGroups = [""]
-                  kinds     = ["Event"]
-                - apiGroups = ["apps"]
-                  kinds     = ["ControllerRevision"]
-                - apiGroups = ["coordination.k8s.io"]
-                  kinds     = ["Lease"]
-                - apiGroups = [
+                - apiGroups: [""]
+                  kinds: ["Event"]
+                - apiGroups: ["apps"]
+                  kinds: ["ControllerRevision"]
+                - apiGroups: ["coordination.k8s.io"]
+                  kinds: ["Lease"]
+                - apiGroups: [
                     "authentication.k8s.io",
                     "authorization.k8s.io"
                   ]
-                  kinds = [
+                  kinds: [
                     "SelfSubjectReview",
                     "TokenReview",
                     "LocalSubjectAccessReview",
@@ -40,22 +40,22 @@ spec:
                     "SelfSubjectRulesReview",
                     "SubjectAccessReview"
                   ]
-                - apiGroups = ["certificates.k8s.io"]
-                  kinds     = ["CertificateSigningRequest"]
-                - apiGroups = ["cert-manager.io"]
-                  kinds     = ["CertificateRequest"]
-                - apiGroups = ["cilium.io"]
-                  kinds = [
+                - apiGroups: ["certificates.k8s.io"]
+                  kinds: ["CertificateSigningRequest"]
+                - apiGroups: ["cert-manager.io"]
+                  kinds: ["CertificateRequest"]
+                - apiGroups: ["cilium.io"]
+                  kinds: [
                     "CiliumIdentity",
                     "CiliumEndpoint",
                     "CiliumEndpointSlice"
                   ]
-                - apiGroups = [
+                - apiGroups: [
                     "kyverno.io",
                     "reports.kyverno.io",
                     "wgpolicyk8s.io"
                   ]
-                  kinds = [
+                  kinds: [
                     "PolicyReport",
                     "ClusterPolicyReport",
                     "EphemeralReport",
@@ -66,8 +66,8 @@ spec:
                     "ClusterBackgroundScanReport",
                     "UpdateRequest"
                   ]
-                - apiGroups = ["coordination.k8s.io"]
-                  kinds     = ["Lease"]
+                - apiGroups: ["coordination.k8s.io"]
+                  kinds: ["Lease"]
               oidc.config: |
                 name: authentik
                 issuer: https://auth.internal.lazydogs.work/application/o/argocd/
