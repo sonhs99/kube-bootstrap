@@ -16,6 +16,9 @@ spec:
       containers:
       - name: jellyfin
         image: jellyfin/jellyfin
+        resources:
+          limits:
+            gpu.intel.com/i915: 1
         volumeMounts:
         - name: config
           mountPath: /config
