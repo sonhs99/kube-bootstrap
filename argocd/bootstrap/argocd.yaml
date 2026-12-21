@@ -66,8 +66,8 @@ spec:
                     "ClusterBackgroundScanReport",
                     "UpdateRequest"
                   ]
-              apiGroups = ["coordination.k8s.io"]
-              kinds     = ["Lease"]
+                - apiGroups = ["coordination.k8s.io"]
+                  kinds     = ["Lease"]
               oidc.config: |
                 name: authentik
                 issuer: https://auth.internal.lazydogs.work/application/o/argocd/
