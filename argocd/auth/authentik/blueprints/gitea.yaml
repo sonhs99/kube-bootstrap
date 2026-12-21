@@ -8,7 +8,7 @@ entries:
     attrs:
       identifiers:
         name: homelab-groups
-      required: false
+      required: true
 
   # OAuth2 Provider
   - model: authentik_providers_oauth2.oauth2provider
@@ -53,11 +53,25 @@ entries:
             authentik_providers_oauth2.scopemapping,
             [scope_name, email]
           ]
+
+  # Application
+  - model: authentik_core.application
+    id: gitea-application
+    state: present
+    identifiers:
+      slug: gitea
+    attrs:
+      name: Gitea
+      group: Development
+      provider: !KeyOf gitea-provider
+      meta_launch_url: https://gitea.internal.lazydogs.work
+      meta_description: Self-hosted Git Service
+      policy_engine_mode: any
       
   - model: authentik_policies.policybinding
     state: present
     identifiers:
-      target: !KeyOf argocd-application
+      target: !KeyOf gitea-application
       group: !Find [
         authentik_core.group,
         [name, role-admin]
@@ -81,17 +95,3 @@ entries:
       enabled: true
       negate: false
       timeout: 30
-
-  # Application
-  - model: authentik_core.application
-    id: gitea-application
-    state: present
-    identifiers:
-      slug: gitea
-    attrs:
-      name: Gitea
-      group: Development
-      provider: !KeyOf gitea-provider
-      meta_launch_url: https://gitea.internal.lazydogs.work
-      meta_description: Self-hosted Git Service
-      policy_engine_mode: any

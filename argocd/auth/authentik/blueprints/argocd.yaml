@@ -8,7 +8,7 @@ entries:
     attrs:
       identifiers:
         name: homelab-groups
-      required: false
+      required: true
       
   # OAuth2 Provider
   - model: authentik_providers_oauth2.oauth2provider
@@ -53,20 +53,6 @@ entries:
             authentik_providers_oauth2.scopemapping,
             [scope_name, email]
           ]
-      
-  - model: authentik_policies.policybinding
-    state: present
-    identifiers:
-      target: !KeyOf argocd-application
-      group: !Find [
-        authentik_core.group,
-        [name, role-admin]
-      ]
-      order: 0
-    attrs:
-      enabled: true
-      negate: false
-      timeout: 30
 
   # Application
   - model: authentik_core.application
@@ -81,3 +67,17 @@ entries:
       meta_launch_url: https://argocd.internal.lazydogs.work
       meta_description: ArgoCD for GitOps-based continuous delivery and deployment
       policy_engine_mode: any
+      
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf argocd-application
+      group: !Find [
+        authentik_core.group,
+        [name, role-admin]
+      ]
+      order: 0
+    attrs:
+      enabled: true
+      negate: false
+      timeout: 30
