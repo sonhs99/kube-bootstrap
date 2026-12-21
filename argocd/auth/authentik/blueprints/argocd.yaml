@@ -21,6 +21,10 @@ entries:
       client_id: !Env ARGOCD_CLIENT_ID
       client_secret: !Env ARGOCD_CLIENT_SECRET
 
+      grant_types:
+      - authorization_code
+      - refresh_token
+
       authorization_flow: !Find [
         authentik_flows.flow,
         [slug, default-provider-authorization-implicit-consent]
