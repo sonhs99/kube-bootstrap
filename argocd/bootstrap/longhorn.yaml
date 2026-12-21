@@ -26,5 +26,5 @@ spec:
       labels:
         pod-security.kubernetes.io/enforce: privileged
     syncOptions:
-      - CreateNamespace=false
+      - CreateNamespace=true
       - ServerSideApply=true
