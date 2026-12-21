@@ -4,9 +4,50 @@
 #     nodePort: null
 
 grafana:
+
+  envFromSecret: grafana-oidc-secret
+
   grafana.ini:
     server:
+      domain: grafana.internal.lazydogs.work
       root_url: https://grafana.internal.lazydogs.work
+      protocol: http
+      
+    auth:
+      disable_login_form: false
+      oauth_auto_login: false
+
+    auth.basic:
+      enabled: true
+
+    auth.generic_oauth:
+      enabled: true
+      name: authentik
+      allow_sign_up: true
+      auto_login: false
+
+      scopes: openid profile email
+
+      auth_url: https://auth.internal.lazydogs.work/application/o/authorize/
+      token_url: https://auth.internal.lazydogs.work/application/o/token/
+      api_url: https://auth.internal.lazydogs.work/application/o/userinfo/
+
+      use_pkce: true
+      use_refresh_token: false
+
+      login_attribute_path: preferred_username
+      name_attribute_path: name
+      email_attribute_path: email
+      groups_attribute_path: groups
+
+      role_attribute_path: >-
+        contains(groups[*], 'role-admin') && 'Admin' ||
+        contains(groups[*], 'grafana-editor') && 'Editor' ||
+        contains(groups[*], 'role-member') && 'Viewer'
+
+      role_attribute_strict: true
+      skip_org_role_sync: false
+      allow_assign_grafana_admin: false
   defaultDashboardsTimezone: Asia/Seoul
   adminPassword: prom-operator
   service:
