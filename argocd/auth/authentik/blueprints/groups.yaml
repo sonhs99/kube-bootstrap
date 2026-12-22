@@ -25,7 +25,7 @@ entries:
 
     # Custom Email Scope Mapping
   - model: authentik_providers_oauth2.scopemapping
-    id: homelap-email-scope
+    id: homelab-email-scope
     state: present
     identifiers:
       name: Email Scope for Homelab
