@@ -18,6 +18,7 @@ configMapGenerator:
       - blueprints/vaultwarden.yaml
       - blueprints/karakeep.yaml
       - blueprints/wallos.yaml
+      - blueprints/jellyfin.yaml
 generatorOptions:
   disableNameSuffixHash: true
   annotations:
