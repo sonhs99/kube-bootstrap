@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: vaultwarden-sso
-  namespace: vaultwarden
+  namespace: auth
 data:
   DOMAIN: "https://vault.internal.lazydogs.work"
 
