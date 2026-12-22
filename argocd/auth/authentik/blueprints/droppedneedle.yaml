@@ -38,7 +38,7 @@ entries:
 
       redirect_uris:
         - matching_mode: strict
-          url: https://droppedneedle.lazydogs.work/index.php
+          url: https://droppedneedle.lazydogs.work/api/v3/auth/oidc/callback
 
       signing_key: !Find [
         authentik_crypto.certificatekeypair,
