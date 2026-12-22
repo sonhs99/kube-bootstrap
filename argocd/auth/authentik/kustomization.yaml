@@ -19,6 +19,7 @@ configMapGenerator:
       - blueprints/karakeep.yaml
       - blueprints/wallos.yaml
       - blueprints/jellyfin.yaml
+      - blueprints/droppedneedle.yaml
 generatorOptions:
   disableNameSuffixHash: true
   annotations:
