@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wallos-oidc
+  namespace: tools
+data:
+  OIDC_ENABLED: "true"
+  OIDC_PROVIDER_NAME: "Authentik"
+
+  OIDC_ISSUER: "https://auth.lazydogs.work/application/o/wallos/"
+  OIDC_REDIRECT_URL: "https://wallos.lazydogs.work/index.php"
+
+  OIDC_USER_IDENTIFIER: "sub"
+  OIDC_SCOPES: "openid email profile"
+
+  OIDC_AUTO_CREATE_USER: "false"
+  OIDC_DISABLE_PASSWORD_LOGIN: "true"
+  OIDC_REQUIRE_EMAIL_VERIFIED: "true"
+
+  SSRF_ALLOWLIST: "auth.lazydogs.work"

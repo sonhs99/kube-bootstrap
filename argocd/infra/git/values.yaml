@@ -68,7 +68,7 @@ gitea:
     - name: authentik
       provider: openidConnect
       existingSecret: gitea-authentik-secret
-      autoDiscoverUrl: https://auth.internal.lazydogs.work/application/o/gitea/.well-known/openid-configuration
+      autoDiscoverUrl: https://auth.lazydogs.work/application/o/gitea/.well-known/openid-configuration
       scopes: "email profile"
 
       groupClaimName: groups

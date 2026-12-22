@@ -19,6 +19,11 @@ spec:
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
+          envFrom:
+          - configMapRef:
+              name: karakeep-oidc
+          - secretRef:
+              name: karakeep-oidc
           env:
             - name: MEILI_ADDR
               value: http://meilisearch:7700
@@ -37,6 +42,8 @@ spec:
           envFrom:
             - secretRef:
                 name: karakeep-secret
+            - secretRef:
+                name: karakeep-oidc
             - configMapRef:
                 name: karakeep-configmap
       volumes:

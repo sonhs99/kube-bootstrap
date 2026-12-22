@@ -19,6 +19,11 @@ spec:
         env:
         - name: TZ
           value: 'Asia/Seoul'
+        envFrom:
+        - configMapRef:
+            name: wallos-oidc
+        - secretRef:
+            name: wallos-oidc
         volumeMounts:
         - name: config
           mountPath: /var/www/html/db

@@ -22,3 +22,18 @@ entries:
       name: role-guest
     attrs:
       is_superuser: false
+
+    # Custom Email Scope Mapping
+  - model: authentik_providers_oauth2.scopemapping
+    id: homelap-email-scope
+    state: present
+    identifiers:
+      name: Email Scope for Homelab
+    attrs:
+      scope_name: email
+      description: Verified email mapping for Homelab
+      expression: |
+        return {
+            "email": request.user.email,
+            "email_verified": True,
+        }

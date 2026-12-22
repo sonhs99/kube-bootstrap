@@ -71,7 +71,7 @@ spec:
                   kinds: ["Lease"]
               oidc.config: |
                 name: authentik
-                issuer: https://auth.internal.lazydogs.work/application/o/argocd/
+                issuer: https://auth.lazydogs.work/application/o/argocd/
                 clientID: Wl7cFbb8UMIE0ykTeQPppSejTe8SGw2M9ysri8o8
                 clientSecret: $argocd-oidc-secret:clientSecret
 
