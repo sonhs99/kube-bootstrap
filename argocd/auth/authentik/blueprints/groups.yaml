@@ -28,7 +28,7 @@ entries:
     id: homelab-email-scope
     state: present
     identifiers:
-      name: Email Scope for Homelab
+      name: HomeLab Email Scope
     attrs:
       scope_name: email
       description: Verified email mapping for Homelab

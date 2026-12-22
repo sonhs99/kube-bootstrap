@@ -57,7 +57,10 @@ entries:
             authentik_providers_oauth2.scopemapping,
             [name, "authentik default OAuth Mapping: OpenID 'offline_access'"]
           ]
-        - !KeyOf homelab-email-scope
+        - !Find [
+          authentik_providers_oauth2.scopemapping,
+          [name, "HomeLab Email Scope"]
+        ]
 
   # Application
   - model: authentik_core.application
