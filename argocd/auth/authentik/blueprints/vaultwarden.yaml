@@ -10,6 +10,21 @@ entries:
         name: homelab-groups
       required: true
 
+  # Custom Email Scope Mapping
+  - model: authentik_providers_oauth2.scopemapping
+    id: vaultwarden-email-scope
+    state: present
+    identifiers:
+      name: Vaultwarden Email Scope
+    attrs:
+      scope_name: email
+      description: Verified email mapping for Vaultwarden
+      expression: |
+        return {
+            "email": request.user.email,
+            "email_verified": True,
+        }
+
   # OAuth2 Provider
   - model: authentik_providers_oauth2.oauth2provider
     id: vaultwarden-provider
@@ -47,16 +62,17 @@ entries:
       property_mappings:
         - !Find [
             authentik_providers_oauth2.scopemapping,
-            [scope_name, openid]
+            [name, "authentik default OAuth Mapping: OpenID 'openid'"]
           ]
         - !Find [
             authentik_providers_oauth2.scopemapping,
-            [scope_name, profile]
+            [name, "authentik default OAuth Mapping: OpenID 'profile'"]
           ]
         - !Find [
             authentik_providers_oauth2.scopemapping,
-            [scope_name, email]
+            [name, "authentik default OAuth Mapping: OpenID 'offline_access'"]
           ]
+        - !KeyOf vaultwarden-email-scope
 
   # Application
   - model: authentik_core.application
