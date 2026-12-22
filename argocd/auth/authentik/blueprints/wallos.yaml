@@ -56,7 +56,7 @@ entries:
           ]
         - !Find [
             authentik_providers_oauth2.scopemapping,
-            [name, "authentik default OAuth Mapping: OpenID 'email'"]
+            [name, "HomeLab Email Scope"]
           ]
 
 
