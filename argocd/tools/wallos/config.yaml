@@ -8,6 +8,9 @@ data:
   OIDC_PROVIDER_NAME: "Authentik"
 
   OIDC_ISSUER: "https://auth.lazydogs.work/application/o/wallos/"
+  OIDC_AUTH_URL: "https://auth.lazydogs.work/application/o/authorize/"
+  OIDC_TOKEN_URL: "https://auth.lazydogs.work/application/o/token/"
+  OIDC_USERINFO_URL: "https://auth.lazydogs.work/application/o/userinfo/"
   OIDC_REDIRECT_URL: "https://wallos.lazydogs.work/index.php"
 
   OIDC_USER_IDENTIFIER: "sub"
