@@ -16,7 +16,7 @@ data:
   OIDC_USER_IDENTIFIER: "sub"
   OIDC_SCOPES: "openid email profile"
 
-  OIDC_AUTO_CREATE_USER: "false"
+  OIDC_AUTO_CREATE_USER: "true"
   OIDC_DISABLE_PASSWORD_LOGIN: "true"
   OIDC_REQUIRE_EMAIL_VERIFIED: "true"
 
