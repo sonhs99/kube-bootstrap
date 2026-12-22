@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vaultwarden-sso
+  namespace: vaultwarden
+data:
+  DOMAIN: "https://vault.internal.lazydogs.work"
+
+  SSO_ENABLED: "true"
+  SSO_ONLY: "false"
+
+  SSO_AUTHORITY: "https://vault.internal.lazydogs.work"
+  SSO_SCOPES: "email profile offline_access"
+
+  SSO_PKCE: "true"
+  SSO_SIGNUPS_MATCH_EMAIL: "true"
+  SSO_ALLOW_UNKNOWN_EMAIL_VERIFICATION: "false"
+
+  SSO_CLIENT_CACHE_EXPIRATION: "0"
+  SSO_AUTH_ONLY_NOT_SESSION: "false"

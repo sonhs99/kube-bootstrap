@@ -16,6 +16,11 @@ spec:
       containers:
       - name: vaultwarden
         image: vaultwarden/server:latest
+        envFrom:
+        - configMapRef:
+            name: vaultwarden-sso
+        - secretRef:
+            name: vaultwarden-sso
         env:
           - name: DATABASE_URL
             valueFrom:
