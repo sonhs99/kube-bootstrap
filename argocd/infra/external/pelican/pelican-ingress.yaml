@@ -9,7 +9,6 @@ spec:
     kind: Gateway	
     name: gateway-internal
     namespace: default
-    sectionName: https
   hostnames: ["pelican.internal.lazydogs.work"]
   rules:
   - backendRefs:
