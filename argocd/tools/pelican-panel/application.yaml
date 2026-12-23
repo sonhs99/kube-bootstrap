@@ -1,12 +1,12 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: palican-panel
+  name: pelican-panel
   namespace: argocd
 spec:
   project: default
   sources:
-    - repoURL: oci://ghcr.io/claiyc/pelican-k8s/charts/palican-k8s
+    - repoURL: oci://ghcr.io/claiyc/pelican-k8s/charts/pelican-k8s
       chart: pelican-k8s
       targetRevision: v2.7.5
       helm:
@@ -17,7 +17,7 @@ spec:
       ref: repo
   destination:
     server: https://kubernetes.default.svc
-    namespace: palican
+    namespace: pelican
   syncPolicy:
     automated:
       prune: true

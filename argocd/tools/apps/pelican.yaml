@@ -1,14 +1,15 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: palican-app
+  name: pelican-app
   namespace: argocd
 spec:
   project: default
   source:
     repoURL: https://github.com/sonhs99/kube-bootstrap.git
     targetRevision: main
-    path: "argocd/tools/palican-panel"
+    path: "argocd/tools/pe
+    lican-panel"
   destination:
     server: https://kubernetes.default.svc
     namespace: palican

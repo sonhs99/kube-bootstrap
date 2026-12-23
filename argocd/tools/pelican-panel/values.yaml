@@ -15,7 +15,7 @@ panel:
 
 database:
   connection: pgsql
-  existingSecret: palican-postgres-app
+  existingSecret: pelican-postgres-app
   existingSecretPasswordKey: password
   existingSecretUsernameKey: username
   existingSecretDatabaseKey: dbname

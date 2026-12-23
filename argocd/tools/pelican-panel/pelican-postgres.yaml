@@ -1,10 +1,10 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: palican-postgres
+  name: pelican-postgres
   namespace: palican
 spec:
-  description: PostgreSQL cluster for the Palican stack
+  description: PostgreSQL cluster for the Pelican stack
   instances: 3
   imageName: ghcr.io/cloudnative-pg/postgresql:17
 
