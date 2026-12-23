@@ -6,8 +6,8 @@ metadata:
 spec:
   project: default
   sources:
-    - repoURL: oci://ghcr.io/claiyc/pelican-k8s/charts
-      chart: pelican-panel
+    - repoURL: oci://ghcr.io/claiyc/pelican-k8s/charts/palican-k8s
+      chart: pelican-k8s
       targetRevision: v2.7.5
       helm:
         valueFiles:
