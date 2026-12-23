@@ -1,0 +1,29 @@
+panel:
+  url: https://pelican.internal.lazydogs.work
+  env: production
+  debug: false
+  installed: true
+  behindProxy: true
+  trustedProxies: "0.0.0.0/0,::/0"
+  cacheStore: file
+  sessionDriver: database
+  queueConnection: database
+  existingSecret: pelican-panel-secrets
+  existingSecretAppKeyKey: APP_KEY
+  mail:
+    mailer: log
+
+database:
+  connection: pgsql
+  existingSecret: palican-postgres-app
+  existingSecretPasswordKey: password
+  existingSecretUsernameKey: username
+  existingSecretDatabaseKey: dbname
+  existingSecretHostKey: host
+  existingSecretPortKey: port
+
+persistence:
+  enabled: true
+  size: 5Gi
+  storageClass: longhorn
+  accessMode: ReadWriteOnce

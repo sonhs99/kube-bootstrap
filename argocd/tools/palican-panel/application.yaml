@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: palican-panel
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: oci://ghcr.io/claiyc/pelican-k8s/charts/pelican-panel
+      chart: pelican-panel
+      targetRevision: v2.7.5
+      helm:
+        valueFiles:
+          - $repo/argocd/tools/palican-panel/values.yaml
+    - repoURL: https://github.com/sonhs99/kube-bootstrap.git
+      targetRevision: main
+      ref: repo
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: palican
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false
+      - ServerSideApply=true
