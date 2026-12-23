@@ -8,8 +8,7 @@ spec:
   source:
     repoURL: https://github.com/sonhs99/kube-bootstrap.git
     targetRevision: main
-    path: "argocd/tools/pe
-    lican-panel"
+    path: "argocd/tools/pelican-panel"
   destination:
     server: https://kubernetes.default.svc
     namespace: palican
