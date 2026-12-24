@@ -39,6 +39,13 @@ spec:
             - secretRef:
                 name: pelican-secret
 
+          env:
+          - name: DB_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: pelican-postgres-app
+                key: password
+
           startupProbe:
             tcpSocket:
               port: http

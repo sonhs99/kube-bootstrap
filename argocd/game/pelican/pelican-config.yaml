@@ -4,6 +4,16 @@ metadata:
   name: pelican-config
   namespace: pelican
 data:
+  DB_CONNECTION: pgsql
+  DB_HOST: pelican-postgres-rw
+  DB_PORT: "5432"
+  DB_DATABASE: pelican
+  DB_USERNAME: pelican
+
+  CACHE_STORE: file
+  SESSION_DRIVER: file
+  QUEUE_CONNECTION: database
+
   APP_ENV: production
   APP_DEBUG: "false"
   APP_URL: https://pelican.internal.lazydogs.work
