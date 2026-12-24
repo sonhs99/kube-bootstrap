@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pelican
+  namespace: pelican
+spec:
+  replicas: 1
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app: pelican
+
+  template:
+    metadata:
+      labels:
+        app: pelican
+    spec:
+      automountServiceAccountToken: false
+
+      containers:
+        - name: panel
+          image: ghcr.io/pelican/panel:latest
+          imagePullPolicy: Always
+
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+
+          envFrom:
+            - configMapRef:
+                name: pelican-config
+            - secretRef:
+                name: pelican-secret
+
+          startupProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 5
+            failureThreshold: 120
+
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            failureThreshold: 3
+
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 30
+            failureThreshold: 3
+
+          volumeMounts:
+            - name: data
+              mountPath: /pelican-data
+            - name: plugins
+              mountPath: /var/www/html/plugins
+            - name: logs
+              mountPath: /var/www/html/storage/logs
+
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: pelican-data
+        - name: plugins
+          persistentVolumeClaim:
+            claimName: pelican-plugins
+        - name: logs
+          persistentVolumeClaim:
+            claimName: pelican-logs

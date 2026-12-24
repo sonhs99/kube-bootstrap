@@ -1,0 +1,22 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: pelican-postgres
+  namespace: pelican
+spec:
+  description: PostgreSQL cluster for the Pelican
+  instances: 3
+  imageName: ghcr.io/cloudnative-pg/postgresql:17
+
+  bootstrap:
+    initdb:
+      database: pelican
+      owner: pelican
+
+  storage:
+    storageClass: longhorn-single
+    size: 10Gi
+
+  walStorage:
+    storageClass: longhorn-single
+    size: 5Gi

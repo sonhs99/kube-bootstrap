@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pelican-config
+  namespace: pelican
+data:
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: https://pelican.internal.lazydogs.work
+  APP_TIMEZONE: Asia/Seoul
+
+  XDG_DATA_HOME: /pelican-data
+
+  BEHIND_PROXY: "true"
+  TRUSTED_PROXIES: "127.0.0.1,10.244.0.0/16"
