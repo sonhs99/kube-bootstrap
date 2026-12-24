@@ -18,6 +18,9 @@ spec:
       labels:
         app: pelican
     spec:
+      securityContext:
+        fsGroup: 82
+        fsGroupChangePolicy: Always
       automountServiceAccountToken: false
 
       containers:
