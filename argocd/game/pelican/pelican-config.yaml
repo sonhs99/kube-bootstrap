@@ -24,5 +24,5 @@ data:
   BEHIND_PROXY: "true"
   TRUSTED_PROXIES: "127.0.0.1,10.244.0.0/16"
 
-  OAUTH_AUTHENTIK_ENABLED: true
+  OAUTH_AUTHENTIK_ENABLED: "true"
   OAUTH_AUTHENTIK_BASE_URL: https://auth.lazydogs.work/application/o/pelican/
