@@ -20,6 +20,7 @@ configMapGenerator:
       - blueprints/wallos.yaml
       - blueprints/jellyfin.yaml
       - blueprints/droppedneedle.yaml
+      - blueprints/pelican.yaml
 generatorOptions:
   disableNameSuffixHash: true
   annotations:
