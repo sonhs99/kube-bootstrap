@@ -39,7 +39,7 @@ spec:
             - secretRef:
                 name: pelican-secret
             - secretRef:
-              name: pelican-oidc-secret
+                name: pelican-oidc-secret
 
           env:
           - name: DB_PASSWORD
