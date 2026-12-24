@@ -2,7 +2,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: pelican-internal-route
-  namespace: media
+  namespace: pelican
 spec:
   parentRefs:
   - group: gateway.networking.k8s.io	
