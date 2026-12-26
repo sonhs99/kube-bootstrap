@@ -1,3 +1,40 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: rustfs-cnpg
+  namespace: media
+spec:
+  encryptedData:
+    ACCESS_KEY_ID: AgB/uOjbUxk76FGURkj4mC/Aeq+v6r0PkKuqbAae9fMbvfcL9h1A+dMS0xMesGFpS9HhRFSSvd20iM7fzqjiQwkP3T70deB4krExz3T6/28xeMFE1B2SGms/PEyYkbGAac+97Q1Wifkup4Mpsy/lobr3rCy3s8U1pJ7UQQbLlyU6zBqXb/pTylZ/OeJsAY1ZkbxXF+P6fmx8E9ifFx67RqBHuLaR1q5zmnhtc4SsPIzcfXChs49YPxhDPZ15ukPiQ8a+ELuEu9EG1R4SDO5CsVgXQ/xOs315GpYfxI1yBCP+YRWwQSpgx0hwYEaWu7+Pxwt+xDxYDKiSyqF5mGCEbZhqWr8+FogWxBijt3RNCsJcTzE+cC6aAbZYSwZecAWjGYBBWd9GVuxGWf2wV2UJCUYsyLPpAR2XjlzCjtEGzUxpJLFmIimCQPuDfUcMMpWWu4feoHsDh8X9wNNYM0x/xMNCDp8xdbazsSafOb6VdBPywbBe2P+IaQPlAEB0Z0Y0q/l8b+mkmvPhxhkuGp1bJp6tKspdLcFru6xCmuJHMWKEpRJfbEsG1ZuuZy775bXh7ztJOS+LGHqtrW9syKIinSqLixz3rQ/Ze1yGuSlVIaVz0YlTpIBcnUynfXgMggxjqFRoh7iVgBcDyRf20fcOk556QX2tAxE41L/VXNZynOTHyBYDUcTuuuZmC+JkTt3GpdIY6MJwKjy4TgmM1iQTHYDu0hDqtQ==
+    SECRET_ACCESS_KEY: AgBvoejBAieVGeWK3ZnKv1cI1Vc9DgdzrwTlWahkCd3pTPMB7ErqBwoyTy5j/15uxmlu5zQwSsPry7bj6w825AZjwD8ZarKVc0Ni5wW246vbyOy76MPOjum4MjBlw/e60hyg+ltO9N3Afz8DOT/YwiZRCPqm1gXbOrU6oL+Da5siRwsUkmz8En2x13O6pjBsQtUE/EnhPnfai3r+yyW8hqWhfRjMAGLh8Q0VDJOIOFgkIw/lI77PDiOPNcKDM6fYmDr/zzcA0hLZOakWRwH1543r8+R2rkbJPpw3uqbXt3jWkvIgZrQwP0oYRfsB8rWBxTzG4jgjBt0LgltOWKxc7cX6C52UrG21bAtUoqRWmn7BtWnXLnl9vKJpPRfLZG17Uv78+nNJQDTIAuCc9+g2xaI8A0ppXXCz4bZPpUFEPDCHUCEQldEEQbXQZYlo3Os/KGX/82gti8pNHeltcCYU7AT5VRMwDz13Iy43T+7t+SvaoKiGgxa1f2mgoib7qsu7oEhur6yEYfrduzB0n+M4WRVy0y25HrO9Luc9NWtOuEFmqDNy/QI8TAeyQP+fneOl1haTdms0/12elVqKBjBhYMAPF8wjXg/l9uQKvnlLd7Zj8S2Y36Y4b0lT1x4MOQThhUUv2F+5WRKLaZ4sobQ9fNqJpyQ87xQ9sym8u1UyeoVLrBeb2kxfJWZyyFcYO1N2bzYA27ePuT6cDeYzgV/excAGqA6GiE4qXS1v3X9jRTD03C6tDs4aduhG
+  template:
+    metadata:
+      name: rustfs-cnpg
+      namespace: media
+    type: Opaque
+---
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: rustfs-store
+  namespace: media
+spec:
+  configuration:
+    destinationPath: s3://k8s-postgres/media/
+    endpointURL: https://rustfs.internal.lazydogs.work
+
+    s3Credentials:
+      accessKeyId:
+        name: rustfs-cnpg
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: rustfs-cnpg
+        key: ACCESS_SECRET_KEY
+
+    wal:
+      compression: gzip
+---
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
@@ -31,3 +68,9 @@ spec:
       
   monitoring:
     enablePodMonitor: true
+
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: rustfs-store
