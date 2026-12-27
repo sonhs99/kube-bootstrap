@@ -18,7 +18,7 @@ spec:
 apiVersion: longhorn.io/v1beta2
 kind: BackupTarget
 metadata:
-  name: rustfs-backup-target
+  name: default
   namespace: longhorn-system
 spec:
   backupTargetURL: s3://k8s-longhorn@us-east-1/
