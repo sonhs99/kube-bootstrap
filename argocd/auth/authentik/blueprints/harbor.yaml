@@ -1,6 +1,6 @@
 version: 1
 metadata:
-  name: homelab-rustfs
+  name: homelab-harbor
   labels:
     blueprints.goauthentik.io/instantiate: "true"
 entries:
