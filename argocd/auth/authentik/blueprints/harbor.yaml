@@ -37,7 +37,7 @@ entries:
 
       redirect_uris:
         - matching_mode: strict
-          url: https://harbor.internal.lazydogs.work/c/oidc/callback
+          url: http://harbor.internal.lazydogs.work/c/oidc/callback
 
       signing_key: !Find [
         authentik_crypto.certificatekeypair,
