@@ -21,6 +21,8 @@ entries:
       client_id: !Env RUSTFS_CLIENT_ID
       client_secret: !Env RUSTFS_CLIENT_SECRET
 
+      include_claims_in_id_token: true
+
       grant_types:
       - authorization_code
       - refresh_token
