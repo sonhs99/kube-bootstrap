@@ -1,6 +1,6 @@
 version: 1
 metadata:
-  name: homelab-argocd
+  name: homelab-rustfs
   labels:
     blueprints.goauthentik.io/instantiate: "true"
 entries:
