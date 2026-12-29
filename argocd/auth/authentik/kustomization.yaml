@@ -21,6 +21,8 @@ configMapGenerator:
       - blueprints/jellyfin.yaml
       - blueprints/droppedneedle.yaml
       - blueprints/pelican.yaml
+      - blueprints/harbor.yaml
+      - blueprints/rustfs.yaml
 generatorOptions:
   disableNameSuffixHash: true
   annotations:
