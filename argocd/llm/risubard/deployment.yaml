@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: risubard
+  namespace: llm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: risubard
+  template:
+    metadata:
+      labels:
+        app: risubard
+    spec:
+      containers:
+        - name: risubard
+          image: ghcr.io/rpaddict/risubard:latest
+          volumeMounts:
+            - name: data
+              mountPath: /app/save
+          ports:
+            - containerPort: 7777
+              name: risubard-http
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: risubard-data

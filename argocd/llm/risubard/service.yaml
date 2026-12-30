@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: risubard
+  namespace: llm
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 7777
+  selector:
+    app: risubard
