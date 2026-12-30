@@ -34,7 +34,7 @@ spec:
       kind: Service
       name: synology-dsm
   validation:
-    hostname: pve01
+    hostname: synology
     caCertificateRefs:
       - group: ""
         kind: ConfigMap
