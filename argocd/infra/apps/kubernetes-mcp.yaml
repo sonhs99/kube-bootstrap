@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kubernetes-mcp
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: oci://ghcr.io/containers/charts/kubernetes-mcp-server
+    targetRevision: 0.2.0
+    chart: kubernetes-mcp-server
+    helm:
+      values: |
+        config:
+          read_only: true
+
+        service:
+          type: ClusterIP
+          port: 8080
+
+        ingress:
+          enabled: false
+
+        httpRoute:
+          enabled: true
+          parentRefs:
+          - group: gateway.networking.k8s.io	
+            kind: Gateway	
+            name: gateway-internal
+            namespace: default
+          hostnames:
+            - kubernetes-mcp.internal.lazydogs.work
+  destination:
+    namespace: mcp
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
